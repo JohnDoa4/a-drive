@@ -41,11 +41,16 @@
 }
 .panel.is-open .panel__dim2 { opacity: .5; }
 
-.panel__scrim { position: absolute; inset: 0; transition: opacity var(--dur) var(--ease); }
-.panel__scrim--a { background: linear-gradient(180deg, #060d13 0%, rgba(18, 26, 33, 0) 50%, rgba(6, 13, 19, .9) 88%, #060d13 100%); }
-.panel__scrim--b { background: linear-gradient(180deg, #060d13 0%, rgba(6, 13, 19, 0) 30%, rgba(6, 13, 19, 0) 60%, rgba(6, 13, 19, .9) 88%, #060d13 100%); opacity: 0; }
-.panel.is-open .panel__scrim--a { opacity: 0; }
-.panel.is-open .panel__scrim--b { opacity: 1; }
+/* один шар градієнта: при відкритті рухаються лише середні точки, тому низ завжди однаково щільний
+   (два шари з перехресним згасанням посередині анімації ставали напівпрозорими й відкривали край фото) */
+@property --s1 { syntax: '<percentage>'; inherits: false; initial-value: 50%; }
+@property --s2 { syntax: '<percentage>'; inherits: false; initial-value: 50%; }
+.panel__scrim {
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, #060d13 0%, rgba(6, 13, 19, 0) var(--s1), rgba(6, 13, 19, 0) var(--s2), rgba(6, 13, 19, .9) 88%, #060d13 100%);
+  transition: --s1 var(--dur) var(--ease), --s2 var(--dur) var(--ease);
+}
+.panel.is-open .panel__scrim { --s1: 30%; --s2: 60%; }
 
 .panel__content {
   position: absolute; left: 0; right: 0; bottom: 0;
@@ -125,13 +130,12 @@
     border-top: 1px solid rgba(255, 255, 255, 0.1); border-radius: inherit;
   }
   /* однаковий градієнт для всіх чотирьох карток (закрита і відкрита) */
-  .panel__scrim--a,
-  .panel__scrim--b { background: linear-gradient(180deg, rgba(6, 13, 19, 0.10) 0%, rgba(18, 26, 33, 0.00) 50%, rgba(6, 13, 19, 0.90) 88%, #060D13 100%); }
+  .panel__scrim { background: linear-gradient(180deg, rgba(6, 13, 19, 0.10) 0%, rgba(18, 26, 33, 0.00) 50%, rgba(6, 13, 19, 0.90) 88%, #060D13 100%); }
   .panel__img { left: 0; top: 0; width: 100%; height: 100%; aspect-ratio: auto; transform: none; object-position: 50% 40%; }
   .panel__content { width: 100%; padding: 20px 24px; }
   .panel__more-in { max-width: none; }
-  .panel__title { font-size: 48px; }
-  .panel.is-open .panel__title { font-size: 66px; }
+  .panel__title { font-size: 40px; }
+  .panel.is-open .panel__title { font-size: 48px; }
   .panel__lead { padding-top: 16px; font-size: 20px; }
   .panel__text { font-size: 13px; }
   .panel__more-in .btn { margin-top: 16px; }
@@ -154,4 +158,4 @@
   .panel:nth-child(3) { animation-delay: .35s; }
   .panel:nth-child(4) { animation-delay: .45s; }
 }
-@keyframes panel-in { from { height: calc(20px + 48px + 10px + 15.4px + 20px); } to { height: var(--ph); } }
+@keyframes panel-in { from { height: calc(20px + 40px + 10px + 15.4px + 20px); } to { height: var(--ph); } }
