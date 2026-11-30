@@ -119,7 +119,7 @@
   .panel { flex: none; height: var(--ph); transition: height var(--dur) var(--ease); }
   .panel.is-open { height: max(var(--ph), 540px); }
   /* картки, що лежать одна на одній: скруглені верхні кути + світла обводка зверху */
-  .panel { border-radius: 20px 20px 0 0; }
+  .panel { border-radius: 8px 8px 0 0; }
   .panel::after {
     content: ''; position: absolute; inset: 0; z-index: 3; pointer-events: none;
     border-top: 1px solid rgba(255, 255, 255, 0.1); border-radius: inherit;
@@ -130,8 +130,8 @@
   .panel__img { left: 0; top: 0; width: 100%; height: 100%; aspect-ratio: auto; transform: none; object-position: 50% 40%; }
   .panel__content { width: 100%; padding: 20px 24px; }
   .panel__more-in { max-width: none; }
-  .panel__title { font-size: 32px; }
-  .panel.is-open .panel__title { font-size: 44px; }
+  .panel__title { font-size: 48px; }
+  .panel.is-open .panel__title { font-size: 66px; }
   .panel__lead { padding-top: 16px; font-size: 20px; }
   .panel__text { font-size: 13px; }
   .panel__more-in .btn { margin-top: 16px; }
@@ -154,4 +154,4 @@
   .panel:nth-child(3) { animation-delay: .35s; }
   .panel:nth-child(4) { animation-delay: .45s; }
 }
-@keyframes panel-in { from { height: calc(20px + 32px + 10px + 15.4px + 20px); } to { height: var(--ph); } }
+@keyframes panel-in { from { height: calc(20px + 48px + 10px + 15.4px + 20px); } to { height: var(--ph); } }
