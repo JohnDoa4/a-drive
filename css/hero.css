@@ -99,10 +99,12 @@
 .store:hover { opacity: .85; transform: translateY(-1px); }
 .store img { display: block; height: 46px; width: auto; }
 
-/* вхідна анімація (веб): гармошка розтягується від половини екрана до фінальної висоти */
-@keyframes hero-in { from { height: 50vh; } to { height: var(--hh); } }
+/* вхідна анімація (веб): гармошка стискається з повної висоти екрана до висоти, при якій
+   під нею вміщується текстовий блок і ще ~80px (фінальну --hh рахує js/hero.js) */
+@keyframes hero-in { from { height: 100vh; height: 100svh; } to { height: var(--hh); } }
 @media (min-width: 901px) {
-  .hero { animation: hero-in 1.3s var(--ease) .15s both; }
+  .hero { animation: hero-in 1.3s var(--ease) .25s both; }
+  .panel__img { min-width: 100%; }   /* на широких і низьких екранах фон не вужчий за панель */
 }
 
 /* стрілка «можна розкрити» — лише на мобільній */

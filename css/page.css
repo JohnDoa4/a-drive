@@ -44,7 +44,14 @@ html { scroll-behavior: smooth; }
   width: min(100%, max(740px, 55%));   /* ширина у відсотках, як раніше */
   margin-inline: auto; padding: 0 clamp(20px, 2.8vw, 40px);   /* блок по центру, текст зліва */
 }
-.intro__text { padding-bottom: 10px; position: relative; z-index: 1; }
+.intro__text { padding-bottom: 10px; position: relative; z-index: 1; align-items: center; text-align: center; }
+
+/* веб, низькі екрани (ноутбуки): компактніший блок, щоб він вмістився на першому екрані під гармошкою */
+@media (min-width: 901px) and (max-height: 820px) {
+  .intro { padding-top: 32px; }
+  .intro__text { gap: 16px; width: min(100%, max(900px, 65%)); }
+  .intro .h2 { font-size: 40px; }
+}
 
 /* одна готова картинка (фото + градієнт) на всю ширину */
 .section-img { display: block; width: 100%; height: auto; aspect-ratio: 1440 / 400; min-height: 220px; object-fit: cover; }

@@ -34,4 +34,21 @@
     if (!tapMode.matches && !hero.contains(e.relatedTarget)) closeAll();
   });
   tapMode.addEventListener('change', closeAll);
+
+  // Веб: фінальна висота гармошки = екран мінус заголовок з текстом під нею і ще 80px.
+  // Не нижче MIN_H, щоб вміст відкритої панелі вміщався на низьких екранах.
+  var text = document.querySelector('.intro__text');
+  var BOTTOM_GAP = 80, MIN_H = 460;
+  function fit() {
+    if (!text) return;
+    var below = text.getBoundingClientRect().bottom - hero.getBoundingClientRect().bottom
+              - parseFloat(getComputedStyle(text).paddingBottom);
+    hero.style.setProperty('--hh', Math.max(MIN_H, Math.round(innerHeight - below - BOTTOM_GAP)) + 'px');
+  }
+  fit();
+  if (document.fonts) document.fonts.ready.then(fit);
+  window.addEventListener('resize', fit);
+  hero.addEventListener('animationend', function (e) {
+    if (e.animationName === 'hero-in') hero.style.animation = 'none';   // далі висота просто слідує за --hh
+  });
 })();
