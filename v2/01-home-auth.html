@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>A-Drive — Головна (після авторизації)</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Status Bar -->
+    <div class="status-bar">
+      <div class="status-bar__time">9:41</div>
+      <div class="status-bar__island" aria-hidden="true"></div>
+      <div class="status-bar__connections">
+        <img class="status-bar__cellular" src="assets/status-cellular.svg" alt="Cellular" width="21" height="18">
+        <img class="status-bar__wifi" src="assets/status-wifi.svg" alt="Wi-Fi" width="24" height="18">
+        <img class="status-bar__battery" src="assets/status-battery.svg" alt="Battery" width="29" height="18">
+      </div>
+    </div>
+
+    <!-- Header (Post-auth) -->
+    <header class="app-header app-header--auth">
+      <a href="02-user-menu.html" class="header-avatar-ring" title="Меню користувача">
+        <div class="header-avatar">
+          <img src="assets/avatar-user-auth.png" alt="Профіль користувача">
+        </div>
+      </a>
+
+      <div class="header-brand">
+        <img class="header-brand__logo" src="assets/logo-adrive.png" alt="A-Drive" width="174" height="23">
+        <p class="header-brand__tagline">ми з тобою в автоспорті</p>
+      </div>
+
+      <div class="header-menu-zone">
+        <a href="02-user-menu.html" class="header-menu-btn" aria-label="Меню користувача">
+          <img class="header-menu-btn__icon" src="assets/icon-menu.svg" alt="" width="24" height="24">
+        </a>
+        <a href="04-messages.html" class="header-mail-badge" aria-label="Нові повідомлення">
+          <span class="mail-badge__wave" aria-hidden="true"></span>
+          <span class="mail-badge__wave mail-badge__wave--delay" aria-hidden="true"></span>
+          <img class="mail-badge__icon" src="assets/icon-mail-badge.svg" alt="" width="24" height="24">
+        </a>
+      </div>
+    </header>
+
+    <!-- What's New Trigger -->
+    <div class="post-composer-wrap">
+      <a href="05-new-post.html" class="whats-new-card" aria-label="Створити новий пост">
+        <span class="whats-new-card__placeholder">Що нового?</span>
+        <img class="whats-new-card__icon" src="assets/icon-plus-circle.svg" alt="" width="24" height="24">
+      </a>
+    </div>
+
+    <!-- Profile Completion Card -->
+    <div class="profile-card-wrap" id="home-profile-card">
+      <div class="profile-card profile-card--dismissible">
+        <a href="#profile-setup" class="profile-card__link">
+          <div class="profile-card__content">
+            <p class="profile-card__title">Завершіть налаштування профілю</p>
+            <p class="profile-card__subtitle">Пройдіть верифікацію, щоб завершити налаштування</p>
+            <img class="profile-card__chevron" src="assets/chevron-right.svg" alt="" width="8" height="8">
+          </div>
+          <div class="profile-progress" aria-label="Профіль заповнено на 86%">
+            <svg class="profile-progress__svg" width="48" height="48" viewBox="0 0 48 48" aria-hidden="true">
+              <circle class="profile-progress__track" cx="24" cy="24" r="21" fill="none" stroke-width="4" stroke-dasharray="15.95 131.95" stroke-dashoffset="-110" stroke-linecap="round" />
+              <circle class="profile-progress__fill" cx="24" cy="24" r="21" fill="none" stroke-width="4" stroke-dasharray="104 131.95" stroke-dashoffset="0" stroke-linecap="round" />
+            </svg>
+            <span class="profile-progress__label">86%</span>
+          </div>
+        </a>
+        <button type="button" class="profile-card__close" aria-label="Закрити" data-dismiss-target="#home-profile-card">
+          <img src="assets/icon-close-circle.svg" alt="" width="16" height="16">
+        </button>
+      </div>
+    </div>
+
+    <!-- Promo Banners -->
+    <section class="banners-section" aria-label="Промо банери">
+      <div class="banners-carousel" data-banner-carousel>
+        <div class="banners-track">
+          <div class="banner-card">
+            <img class="banner-card__bg" src="assets/banner-events-map.png" alt="">
+            <div class="banner-card__content">
+              <div class="banner-card__text">
+                <h2 class="banner-card__title">Знайди події поруч</h2>
+                <p class="banner-card__subtitle">Змагання та тренування поблизу</p>
+              </div>
+              <span class="banner-card__cta">
+                Відкрити карту подій
+                <img class="banner-card__arrow" src="assets/arrow-right-pink.svg" alt="" width="16" height="16">
+              </span>
+            </div>
+          </div>
+
+          <div class="banner-card">
+            <img class="banner-card__bg" src="assets/banner-car-of-month.png" alt="">
+            <div class="banner-card__content">
+              <div class="banner-card__text">
+                <h2 class="banner-card__title">Авто місяця</h2>
+                <p class="banner-card__subtitle">Обирай свого фаворита</p>
+              </div>
+              <span class="banner-card__cta">
+                Голосувати
+                <img class="banner-card__arrow" src="assets/arrow-right-pink.svg" alt="" width="16" height="16">
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="banners-dots" aria-label="Навігація по банерах">
+        <button type="button" class="banners-dot is-active" aria-label="Банер 1"></button>
+        <button type="button" class="banners-dot" aria-label="Банер 2"></button>
+      </div>
+    </section>
+
+    <!-- Top Pilots -->
+    <section aria-labelledby="title-pilots">
+      <div class="section-header">
+        <div class="section-header__inner">
+          <h2 id="title-pilots" class="section-header__title">Топ пілотів</h2>
+          <a href="#pilots-all" class="btn-all">Всі</a>
+        </div>
+      </div>
+
+      <div class="disciplines-wrap">
+        <div class="disciplines-list" role="tablist" aria-label="Дисципліни">
+          <button type="button" class="discipline-pill is-active" role="tab" aria-selected="true">Drift</button>
+          <button type="button" class="discipline-pill" role="tab" aria-selected="false">Drag</button>
+          <button type="button" class="discipline-pill" role="tab" aria-selected="false">Time Attack</button>
+          <button type="button" class="discipline-pill" role="tab" aria-selected="false">Drift</button>
+          <button type="button" class="discipline-pill" role="tab" aria-selected="false">Drag</button>
+          <button type="button" class="discipline-pill" role="tab" aria-selected="false">Time Attack</button>
+        </div>
+      </div>
+
+      <div class="top-pilots-grid">
+        <article class="pilot-card">
+          <div class="pilot-card__place">
+            <div class="pilot-laurel">
+              <img class="pilot-laurel__svg" src="assets/laurel-1.svg" alt="1 місце">
+              <span class="pilot-laurel__num pilot-laurel__num--1">1</span>
+            </div>
+            <div class="pilot-points">
+              <span class="pilot-points__value">2354</span>
+              <span class="pilot-points__label">балів</span>
+            </div>
+          </div>
+          <div class="pilot-avatar-wrap">
+            <img class="pilot-avatar-wrap__img" src="assets/pilot-vlad.png" alt="Влад Потужність">
+            <img class="pilot-avatar-wrap__badge" src="assets/verified-badge.svg" alt="Верифіковано" width="24" height="24">
+          </div>
+          <div class="pilot-card__name">Влад Потужність</div>
+        </article>
+
+        <article class="pilot-card">
+          <div class="pilot-card__place">
+            <div class="pilot-laurel">
+              <img class="pilot-laurel__svg" src="assets/laurel-2.svg" alt="2 місце">
+              <span class="pilot-laurel__num pilot-laurel__num--2">2</span>
+            </div>
+            <div class="pilot-points">
+              <span class="pilot-points__value">2354</span>
+              <span class="pilot-points__label">балів</span>
+            </div>
+          </div>
+          <div class="pilot-avatar-wrap">
+            <img class="pilot-avatar-wrap__img" src="assets/pilot-maksym.png" alt="Максим Міллер">
+            <img class="pilot-avatar-wrap__badge" src="assets/verified-badge.svg" alt="Верифіковано" width="24" height="24">
+          </div>
+          <div class="pilot-card__name">Максим Міллер</div>
+        </article>
+
+        <article class="pilot-card">
+          <div class="pilot-card__place">
+            <div class="pilot-laurel">
+              <img class="pilot-laurel__svg" src="assets/laurel-3.svg" alt="3 місце">
+              <span class="pilot-laurel__num pilot-laurel__num--3">3</span>
+            </div>
+            <div class="pilot-points">
+              <span class="pilot-points__value">2354</span>
+              <span class="pilot-points__label">балів</span>
+            </div>
+          </div>
+          <div class="pilot-avatar-wrap">
+            <img class="pilot-avatar-wrap__img" src="assets/pilot-serhii.png" alt="Сергій Вовк">
+            <img class="pilot-avatar-wrap__badge" src="assets/verified-badge.svg" alt="Верифіковано" width="24" height="24">
+          </div>
+          <div class="pilot-card__name">Сергій Вовк</div>
+        </article>
+      </div>
+
+      <div class="full-rating-wrap">
+        <a href="#rating" class="btn-secondary">Повний рейтинг</a>
+      </div>
+    </section>
+
+    <!-- Cars -->
+    <section id="cars" aria-labelledby="title-cars">
+      <div class="section-header">
+        <div class="section-header__inner">
+          <h2 id="title-cars" class="section-header__title">Автомобілі</h2>
+          <a href="#cars-all" class="btn-all">Всі</a>
+        </div>
+      </div>
+
+      <div class="carousel-track">
+        <article class="car-card">
+          <div class="car-card__media">
+            <img class="car-card__img" src="assets/car-1.png" alt="Nissan GT-R R35 Alpha">
+            <div class="car-card__overlay">
+              <div class="car-card__user">
+                <img class="car-card__user-avatar" src="assets/avatar-vlad-sm.png" alt="Влад Потужність">
+                <div class="car-card__user-meta">
+                  <span class="car-card__user-name">Влад Потужність</span>
+                  <img class="car-card__verified" src="assets/verified-badge.svg" alt="" width="16" height="16">
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="car-card__body">
+            <div class="car-card__text">
+              <h3 class="car-card__title">Nissan GT‑R R35 Alpha</h3>
+              <p class="car-card__subtitle">AMS · 4.0L · 1500 к.с.</p>
+            </div>
+          </div>
+          <div class="card-toolbar">
+            <div class="card-toolbar__actions">
+              <button type="button" class="interaction-btn" data-like-btn>
+                <svg class="interaction-btn__heart" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M1 6.35717C1 4.19677 2.89531 2.53333 5.12 2.53333C6.26678 2.53333 7.27587 3.07104 8 3.7668C8.72413 3.07104 9.73322 2.53333 10.88 2.53333C13.1047 2.53333 15 4.19677 15 6.35717C15 7.84753 14.3021 9.10228 13.3772 10.1417C12.4555 11.1775 11.2663 12.0469 10.1912 12.7746L8.33633 14.0302C8.13319 14.1677 7.86681 14.1677 7.66367 14.0302L5.80878 12.7746C4.73372 12.0469 3.54453 11.1775 2.62279 10.1417C1.69788 9.10228 1 7.84753 1 6.35717Z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span data-like-count>128</span>
+              </button>
+              <button type="button" class="interaction-btn">
+                <img src="assets/icon-comment.svg" alt="Коментарі" width="16" height="16">
+                <span>34</span>
+              </button>
+            </div>
+            <span class="card-toolbar__date">23 травня 2026, 16:55</span>
+          </div>
+        </article>
+
+        <article class="car-card">
+          <div class="car-card__media">
+            <img class="car-card__img" src="assets/car-2.png" alt="Nissan GT-R R35 Alpha">
+            <div class="car-card__overlay">
+              <div class="car-card__user">
+                <img class="car-card__user-avatar car-card__user-avatar--noborder" src="assets/avatar-serhii-sm.png" alt="Сергій Вовк">
+                <div class="car-card__user-meta">
+                  <span class="car-card__user-name">Сергій Вовк</span>
+                  <img class="car-card__verified" src="assets/verified-badge.svg" alt="" width="16" height="16">
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="car-card__body">
+            <div class="car-card__text">
+              <h3 class="car-card__title">Nissan GT‑R R35 Alpha</h3>
+              <p class="car-card__subtitle">AMS · 4.0L · 1500 к.с.</p>
+            </div>
+          </div>
+          <div class="card-toolbar">
+            <div class="card-toolbar__actions">
+              <button type="button" class="interaction-btn" data-like-btn>
+                <svg class="interaction-btn__heart" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M1 6.35717C1 4.19677 2.89531 2.53333 5.12 2.53333C6.26678 2.53333 7.27587 3.07104 8 3.7668C8.72413 3.07104 9.73322 2.53333 10.88 2.53333C13.1047 2.53333 15 4.19677 15 6.35717C15 7.84753 14.3021 9.10228 13.3772 10.1417C12.4555 11.1775 11.2663 12.0469 10.1912 12.7746L8.33633 14.0302C8.13319 14.1677 7.86681 14.1677 7.66367 14.0302L5.80878 12.7746C4.73372 12.0469 3.54453 11.1775 2.62279 10.1417C1.69788 9.10228 1 7.84753 1 6.35717Z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span data-like-count>128</span>
+              </button>
+              <button type="button" class="interaction-btn">
+                <img src="assets/icon-comment.svg" alt="Коментарі" width="16" height="16">
+                <span>34</span>
+              </button>
+            </div>
+            <span class="card-toolbar__date">23 травня 2026, 16:55</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Battle -->
+    <section aria-labelledby="title-battle">
+      <div class="section-header">
+        <div class="section-header__inner">
+          <h2 id="title-battle" class="section-header__title">Битва</h2>
+          <div class="battle-toggle" role="tablist" aria-label="Тип битви">
+            <button type="button" class="battle-toggle__btn is-active" role="tab" aria-selected="true">Авто</button>
+            <button type="button" class="battle-toggle__btn" role="tab" aria-selected="false">Пілоти</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="battle-container">
+        <div class="battle-box">
+          <div class="battle-box__header">
+            <div>
+              <h3 class="battle-box__title">Назва битви 30 серпня</h3>
+              <p class="battle-box__category">Категорія</p>
+            </div>
+            <div class="battle-nav">
+              <button type="button" aria-label="Попередня битва">
+                <img class="battle-nav__btn" src="assets/nav-left.svg" alt="" width="32" height="32">
+              </button>
+              <button type="button" aria-label="Наступна битва">
+                <img class="battle-nav__btn" src="assets/nav-right.svg" alt="" width="32" height="32">
+              </button>
+            </div>
+          </div>
+
+          <div class="battle-cards">
+            <div class="battle-card">
+              <div class="battle-card__img-wrap">
+                <img class="battle-card__img" src="assets/battle-car-1.png" alt="Nissan GT-R R35 Matador">
+              </div>
+              <button type="button" class="battle-card__like" aria-label="Голосувати за Nissan GT-R R35 Matador">
+                <img src="assets/icon-like-thumb.svg" alt="" width="16" height="16">
+              </button>
+              <div class="battle-card__info">
+                <div class="battle-card__name">Nissan GT-R R35 “Matador”</div>
+                <p class="battle-card__specs">4.1 Stroker · Syvecs · 1310 HP</p>
+                <a href="#car-1" class="battle-card__details">Детально</a>
+              </div>
+            </div>
+
+            <div class="battle-card">
+              <div class="battle-card__img-wrap">
+                <img class="battle-card__img" src="assets/battle-car-2.png" alt="Porsche 911 GT3">
+              </div>
+              <button type="button" class="battle-card__like" aria-label="Голосувати за Porsche 911 GT3">
+                <img src="assets/icon-like-thumb.svg" alt="" width="16" height="16">
+              </button>
+              <div class="battle-card__info">
+                <div class="battle-card__name">Porsche 911 GT3</div>
+                <p class="battle-card__specs">Cup aero · slicks · 510 HP</p>
+                <a href="#car-2" class="battle-card__details">Детально</a>
+              </div>
+            </div>
+
+            <img class="battle-vs" src="assets/icon-vs.svg" alt="VS" width="30" height="30">
+          </div>
+
+          <p class="battle-prompt">Який автомобіль обираєш?</p>
+          <button type="button" class="btn-secondary">Обрати інший автомобіль</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Events -->
+    <section id="events" aria-labelledby="title-events">
+      <div class="section-header">
+        <div class="section-header__inner">
+          <h2 id="title-events" class="section-header__title">Події</h2>
+          <a href="#events-all" class="btn-all">Всі</a>
+        </div>
+      </div>
+
+      <div class="carousel-track carousel-track--events">
+        <article class="car-card">
+          <div class="car-card__media">
+            <img class="car-card__img" src="assets/event-1.png" alt="Nissan GT-R R35 Alpha">
+            <div class="car-card__overlay">
+              <div class="car-card__user">
+                <img class="car-card__user-avatar" src="assets/avatar-vlad-sm.png" alt="Влад Потужність">
+                <div class="car-card__user-meta">
+                  <span class="car-card__user-name">Влад Потужність</span>
+                  <img class="car-card__verified" src="assets/verified-badge.svg" alt="" width="16" height="16">
+                </div>
+              </div>
+              <span class="car-card__pill">Авто місяця</span>
+            </div>
+          </div>
+          <div class="car-card__body">
+            <div class="car-card__text">
+              <h3 class="car-card__title">Nissan GT‑R R35 Alpha</h3>
+              <p class="car-card__subtitle">AMS · 4.0L · 1500 к.с.</p>
+            </div>
+          </div>
+          <div class="card-toolbar">
+            <div class="card-toolbar__actions">
+              <button type="button" class="interaction-btn" data-like-btn>
+                <svg class="interaction-btn__heart" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M1 6.35717C1 4.19677 2.89531 2.53333 5.12 2.53333C6.26678 2.53333 7.27587 3.07104 8 3.7668C8.72413 3.07104 9.73322 2.53333 10.88 2.53333C13.1047 2.53333 15 4.19677 15 6.35717C15 7.84753 14.3021 9.10228 13.3772 10.1417C12.4555 11.1775 11.2663 12.0469 10.1912 12.7746L8.33633 14.0302C8.13319 14.1677 7.86681 14.1677 7.66367 14.0302L5.80878 12.7746C4.73372 12.0469 3.54453 11.1775 2.62279 10.1417C1.69788 9.10228 1 7.84753 1 6.35717Z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span data-like-count>128</span>
+              </button>
+              <button type="button" class="interaction-btn">
+                <img src="assets/icon-comment.svg" alt="Коментарі" width="16" height="16">
+                <span>34</span>
+              </button>
+            </div>
+            <span class="card-toolbar__date">23 травня 2026, 16:55</span>
+          </div>
+        </article>
+
+        <article class="car-card">
+          <div class="car-card__media">
+            <img class="car-card__img" src="assets/event-2.png" alt="Готов устроить батл">
+            <div class="car-card__overlay">
+              <div class="car-card__user">
+                <img class="car-card__user-avatar" src="assets/avatar-vlad-sm.png" alt="Влад Потужність">
+                <div class="car-card__user-meta">
+                  <span class="car-card__user-name">Влад Потужність</span>
+                  <img class="car-card__verified" src="assets/verified-badge.svg" alt="" width="16" height="16">
+                </div>
+              </div>
+              <span class="car-card__pill">Live</span>
+            </div>
+          </div>
+          <div class="car-card__body">
+            <img class="car-card__location-icon" src="assets/icon-location.svg" alt="" width="32" height="32">
+            <div class="car-card__text">
+              <h3 class="car-card__title">Готов устроить батл. Присоединяйтесь!</h3>
+            </div>
+          </div>
+          <div class="card-toolbar">
+            <div class="card-toolbar__actions">
+              <button type="button" class="interaction-btn" data-like-btn>
+                <svg class="interaction-btn__heart" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M1 6.35717C1 4.19677 2.89531 2.53333 5.12 2.53333C6.26678 2.53333 7.27587 3.07104 8 3.7668C8.72413 3.07104 9.73322 2.53333 10.88 2.53333C13.1047 2.53333 15 4.19677 15 6.35717C15 7.84753 14.3021 9.10228 13.3772 10.1417C12.4555 11.1775 11.2663 12.0469 10.1912 12.7746L8.33633 14.0302C8.13319 14.1677 7.86681 14.1677 7.66367 14.0302L5.80878 12.7746C4.73372 12.0469 3.54453 11.1775 2.62279 10.1417C1.69788 9.10228 1 7.84753 1 6.35717Z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span data-like-count>128</span>
+              </button>
+              <button type="button" class="interaction-btn">
+                <img src="assets/icon-comment.svg" alt="Коментарі" width="16" height="16">
+                <span>34</span>
+              </button>
+            </div>
+            <span class="card-toolbar__date">23 травня 2026, 16:55</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- News & Media -->
+    <section aria-labelledby="title-news">
+      <div class="section-header">
+        <div class="section-header__inner">
+          <h2 id="title-news" class="section-header__title">Новини та медіа</h2>
+          <a href="#news-all" class="btn-all">Всі</a>
+        </div>
+      </div>
+
+      <div class="news-list">
+        <article class="news-card">
+          <div class="news-card__top">
+            <div class="news-card__img-wrap">
+              <img class="news-card__img" src="assets/news-1.png" alt="Головні новини автоспорту">
+            </div>
+            <div class="news-card__content">
+              <h3 class="news-card__title">Головні новини автоспорту за останні 24 години</h3>
+              <span class="news-card__tag">Події</span>
+            </div>
+          </div>
+          <div class="card-toolbar">
+            <div class="card-toolbar__actions">
+              <button type="button" class="interaction-btn" data-like-btn>
+                <svg class="interaction-btn__heart" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M1 6.35717C1 4.19677 2.89531 2.53333 5.12 2.53333C6.26678 2.53333 7.27587 3.07104 8 3.7668C8.72413 3.07104 9.73322 2.53333 10.88 2.53333C13.1047 2.53333 15 4.19677 15 6.35717C15 7.84753 14.3021 9.10228 13.3772 10.1417C12.4555 11.1775 11.2663 12.0469 10.1912 12.7746L8.33633 14.0302C8.13319 14.1677 7.86681 14.1677 7.66367 14.0302L5.80878 12.7746C4.73372 12.0469 3.54453 11.1775 2.62279 10.1417C1.69788 9.10228 1 7.84753 1 6.35717Z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span data-like-count>128</span>
+              </button>
+              <button type="button" class="interaction-btn">
+                <img src="assets/icon-comment.svg" alt="Коментарі" width="16" height="16">
+                <span>34</span>
+              </button>
+            </div>
+            <span class="card-toolbar__date">14 годин тому</span>
+          </div>
+        </article>
+
+        <article class="news-card">
+          <div class="news-card__top">
+            <div class="news-card__img-wrap">
+              <img class="news-card__img" src="assets/news-2.png" alt="Останні інновації">
+            </div>
+            <div class="news-card__content">
+              <h3 class="news-card__title">Останні інновації в автомобільній промисловості</h3>
+              <span class="news-card__tag">Нові технології</span>
+            </div>
+          </div>
+          <div class="card-toolbar">
+            <div class="card-toolbar__actions">
+              <button type="button" class="interaction-btn" data-like-btn>
+                <svg class="interaction-btn__heart" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M1 6.35717C1 4.19677 2.89531 2.53333 5.12 2.53333C6.26678 2.53333 7.27587 3.07104 8 3.7668C8.72413 3.07104 9.73322 2.53333 10.88 2.53333C13.1047 2.53333 15 4.19677 15 6.35717C15 7.84753 14.3021 9.10228 13.3772 10.1417C12.4555 11.1775 11.2663 12.0469 10.1912 12.7746L8.33633 14.0302C8.13319 14.1677 7.86681 14.1677 7.66367 14.0302L5.80878 12.7746C4.73372 12.0469 3.54453 11.1775 2.62279 10.1417C1.69788 9.10228 1 7.84753 1 6.35717Z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span data-like-count>128</span>
+              </button>
+              <button type="button" class="interaction-btn">
+                <img src="assets/icon-comment.svg" alt="Коментарі" width="16" height="16">
+                <span>34</span>
+              </button>
+            </div>
+            <span class="card-toolbar__date">23 травня 2026, 16:55</span>
+          </div>
+        </article>
+
+        <article class="news-card">
+          <div class="news-card__top">
+            <div class="news-card__img-wrap">
+              <img class="news-card__img" src="assets/news-3.png" alt="Найближчі автозмагання">
+            </div>
+            <div class="news-card__content">
+              <h3 class="news-card__title">Найближчі автозмагання та заходи</h3>
+              <span class="news-card__tag">Події</span>
+            </div>
+          </div>
+          <div class="card-toolbar">
+            <div class="card-toolbar__actions">
+              <button type="button" class="interaction-btn" data-like-btn>
+                <svg class="interaction-btn__heart" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M1 6.35717C1 4.19677 2.89531 2.53333 5.12 2.53333C6.26678 2.53333 7.27587 3.07104 8 3.7668C8.72413 3.07104 9.73322 2.53333 10.88 2.53333C13.1047 2.53333 15 4.19677 15 6.35717C15 7.84753 14.3021 9.10228 13.3772 10.1417C12.4555 11.1775 11.2663 12.0469 10.1912 12.7746L8.33633 14.0302C8.13319 14.1677 7.86681 14.1677 7.66367 14.0302L5.80878 12.7746C4.73372 12.0469 3.54453 11.1775 2.62279 10.1417C1.69788 9.10228 1 7.84753 1 6.35717Z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span data-like-count>128</span>
+              </button>
+              <button type="button" class="interaction-btn">
+                <img src="assets/icon-comment.svg" alt="Коментарі" width="16" height="16">
+                <span>34</span>
+              </button>
+            </div>
+            <span class="card-toolbar__date">23 травня 2026, 16:55</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Bottom Navigation -->
+    <div class="bottom-nav-wrap">
+      <nav class="bottom-nav" aria-label="Головне меню">
+        <a href="01-home-auth.html" class="bottom-nav__item is-active">
+          <img class="bottom-nav__icon" src="assets/nav-home-active.svg" alt="" width="32" height="32">
+          <span class="bottom-nav__label">Головна</span>
+        </a>
+        <a href="06-feed.html" class="bottom-nav__item">
+          <img class="bottom-nav__icon" src="assets/nav-feed.svg" alt="" width="32" height="32">
+          <span class="bottom-nav__label">Стрічка</span>
+        </a>
+        <button type="button" class="bottom-nav__item">
+          <img class="bottom-nav__icon" src="assets/nav-rating.svg" alt="" width="32" height="32">
+          <span class="bottom-nav__label">Рейтинг</span>
+        </button>
+        <a href="03-menu-more.html" class="bottom-nav__item">
+          <img class="bottom-nav__icon" src="assets/nav-more.svg" alt="" width="32" height="32">
+          <span class="bottom-nav__label">Більше</span>
+        </a>
+      </nav>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>A-Drive — Що нового?</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell app-shell--gradient app-shell--new-post" data-new-post-page>
+    <!-- Status Bar -->
+    <div class="status-bar">
+      <div class="status-bar__time">9:41</div>
+      <div class="status-bar__island" aria-hidden="true"></div>
+      <div class="status-bar__connections">
+        <img class="status-bar__cellular" src="assets/status-cellular.svg" alt="Cellular" width="21" height="18">
+        <img class="status-bar__wifi" src="assets/status-wifi.svg" alt="Wi-Fi" width="24" height="18">
+        <img class="status-bar__battery" src="assets/status-battery.svg" alt="Battery" width="29" height="18">
+      </div>
+    </div>
+
+    <!-- App Bar -->
+    <header class="subpage-header">
+      <a href="01-home-auth.html" class="back-btn" aria-label="Назад">
+        <img src="assets/icon-back.svg" alt="" width="24" height="24">
+      </a>
+      <h1 class="subpage-header__title subpage-header__title--lg">Що нового?</h1>
+    </header>
+
+    <!-- Post Form -->
+    <div class="new-post-form">
+      <label class="new-post-field">
+        <span class="new-post-field__label">Заголовок</span>
+        <input type="text" class="new-post-input" value="PRO" placeholder="Введіть заголовок">
+      </label>
+
+      <label class="new-post-field new-post-field--grow">
+        <span class="new-post-field__label">Текст</span>
+        <textarea class="new-post-textarea" placeholder="Розкажіть, що нового...">Adrenalin Drive Motorsport</textarea>
+      </label>
+    </div>
+
+    <!-- Selected Photos -->
+    <div class="new-post-photos" data-post-photos>
+      <div class="new-post-photo">
+        <img class="new-post-photo__img" src="assets/garage-car-1.png" alt="Фото 1">
+        <button type="button" class="new-post-photo__remove" aria-label="Видалити фото" data-remove-photo>
+          <img src="assets/icon-close-circle.svg" alt="" width="16" height="16">
+        </button>
+      </div>
+      <div class="new-post-photo">
+        <img class="new-post-photo__img" src="assets/car-1.png" alt="Фото 2">
+        <button type="button" class="new-post-photo__remove" aria-label="Видалити фото" data-remove-photo>
+          <img src="assets/icon-close-circle.svg" alt="" width="16" height="16">
+        </button>
+      </div>
+    </div>
+
+    <!-- Selected Chips -->
+    <div class="new-post-chips" data-post-chips></div>
+
+    <!-- Bottom Sticky Action Bar -->
+    <div class="new-post-footer">
+      <div class="new-post-actions">
+        <button type="button" class="new-post-action-btn" data-open-sheet="sheet-my-cars">
+          <img src="assets/icon-add-sm.svg" alt="" width="16" height="16">
+          <span>Авто</span>
+        </button>
+        <button type="button" class="new-post-action-btn" data-trigger-photo>
+          <img src="assets/icon-add-sm.svg" alt="" width="16" height="16">
+          <span>Фото</span>
+        </button>
+        <button type="button" class="new-post-action-btn" data-open-sheet="sheet-categories">
+          <img src="assets/icon-add-sm.svg" alt="" width="16" height="16">
+          <span>Категорія</span>
+        </button>
+      </div>
+      <a href="01-home-auth.html" class="btn-primary">Надіслати</a>
+      <input type="file" accept="image/*" multiple hidden data-post-file-input>
+    </div>
+  </div>
+
+  <!-- Bottom Sheet: Мої авто -->
+  <div class="sheet-backdrop" id="sheet-my-cars" hidden>
+    <div class="bottom-sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-cars-title">
+      <div class="bottom-sheet__handle-wrap" data-close-sheet>
+        <div class="bottom-sheet__handle" aria-hidden="true"></div>
+      </div>
+      <h2 id="sheet-cars-title" class="bottom-sheet__title">Мої авто</h2>
+      <div class="sheet-cars-list">
+        <button type="button" class="sheet-car-card" data-select-car="Nissan GT-R R35 “Matador”">
+          <div class="sheet-car-card__info">
+            <div class="sheet-car-card__top">
+              <span class="sheet-car-card__discipline">Drag Racing</span>
+              <span class="sheet-car-card__primary">ОСНОВНИЙ</span>
+            </div>
+            <span class="sheet-car-card__name">Nissan GT-R R35 “Matador”</span>
+            <span class="sheet-car-card__specs">4.1 Stroker · Syvecs · 1310 HP</span>
+          </div>
+          <div class="sheet-car-card__img-wrap">
+            <img class="sheet-car-card__img" src="assets/garage-car-1.png" alt="Nissan GT-R R35 Matador">
+          </div>
+        </button>
+
+        <button type="button" class="sheet-car-card" data-select-car="BMW E36">
+          <div class="sheet-car-card__info">
+            <span class="sheet-car-card__discipline">Drift PRO</span>
+            <span class="sheet-car-card__name">BMW E36</span>
+            <span class="sheet-car-card__specs">2JZ · Garrett · 820 HP</span>
+          </div>
+          <div class="sheet-car-card__img-wrap">
+            <img class="sheet-car-card__img" src="assets/garage-car-2.png" alt="BMW E36">
+          </div>
+        </button>
+
+        <button type="button" class="sheet-car-card" data-select-car="Porsche 911 GT3">
+          <div class="sheet-car-card__info">
+            <span class="sheet-car-card__discipline">Time Attack</span>
+            <span class="sheet-car-card__name">Porsche 911 GT3</span>
+            <span class="sheet-car-card__specs">Cup aero · slicks · 510 HP</span>
+          </div>
+          <div class="sheet-car-card__img-wrap">
+            <img class="sheet-car-card__img" src="assets/garage-car-3.png" alt="Porsche 911 GT3">
+          </div>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Sheet: Категорія -->
+  <div class="sheet-backdrop" id="sheet-categories" hidden>
+    <div class="bottom-sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-categories-title">
+      <div class="bottom-sheet__handle-wrap" data-close-sheet>
+        <div class="bottom-sheet__handle" aria-hidden="true"></div>
+      </div>
+      <h2 id="sheet-categories-title" class="bottom-sheet__title">Категорія</h2>
+      <div class="bottom-sheet__body">
+        <p class="bottom-sheet__subtitle">Оберіть тему допису. Її побачать читачі на картці допису.</p>
+        <div class="sheet-tags-list">
+          <button type="button" class="sheet-tag" data-select-category="Про все / Різне">Про все / Різне</button>
+          <button type="button" class="sheet-tag" data-select-category="Обслуговування та ТО">Обслуговування та ТО</button>
+          <button type="button" class="sheet-tag" data-select-category="Діагностика та ремонт">Діагностика та ремонт</button>
+          <button type="button" class="sheet-tag" data-select-category="Кузов та екстер'єр">Кузов та екстер'єр</button>
+          <button type="button" class="sheet-tag" data-select-category="Салон та інтер'єр">Салон та інтер'єр</button>
+          <button type="button" class="sheet-tag" data-select-category="Автозвук та мультимедіа">Автозвук та мультимедіа</button>
+          <button type="button" class="sheet-tag" data-select-category="Електроніка та автоелектрика">Електроніка та автоелектрика</button>
+          <button type="button" class="sheet-tag" data-select-category="Світло та оптика">Світло та оптика</button>
+          <button type="button" class="sheet-tag" data-select-category="Шини та диски">Шини та диски</button>
+          <button type="button" class="sheet-tag" data-select-category="Тюнінг та доопрацювання">Тюнінг та доопрацювання</button>
+          <button type="button" class="sheet-tag" data-select-category="Детейлінг та догляд">Детейлінг та догляд</button>
+          <button type="button" class="sheet-tag" data-select-category="Автохімія та експлуатація">Автохімія та експлуатація</button>
+          <button type="button" class="sheet-tag" data-select-category="Безпека та охорона">Безпека та охорона</button>
+          <button type="button" class="sheet-tag" data-select-category="Дод. обладнання та аксесуари">Дод. обладнання та аксесуари</button>
+          <button type="button" class="sheet-tag" data-select-category="Подорожі та покатушки">Подорожі та покатушки</button>
+          <button type="button" class="sheet-tag" data-select-category="Купівля, продаж та вибір">Купівля, продаж та вибір</button>
+          <button type="button" class="sheet-tag" data-select-category="Документи, закони та страхування">Документи, закони та страхування</button>
+          <button type="button" class="sheet-tag" data-select-category="Автоспільнота та події">Автоспільнота та події</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

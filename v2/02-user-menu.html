@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>A-Drive — Меню користувача</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell app-shell--gradient app-shell--no-nav">
+    <!-- Status Bar -->
+    <div class="status-bar">
+      <div class="status-bar__time">9:41</div>
+      <div class="status-bar__island" aria-hidden="true"></div>
+      <div class="status-bar__connections">
+        <img class="status-bar__cellular" src="assets/status-cellular.svg" alt="Cellular" width="21" height="18">
+        <img class="status-bar__wifi" src="assets/status-wifi.svg" alt="Wi-Fi" width="24" height="18">
+        <img class="status-bar__battery" src="assets/status-battery.svg" alt="Battery" width="29" height="18">
+      </div>
+    </div>
+
+    <!-- App Bar -->
+    <header class="subpage-header subpage-header--menu">
+      <a href="01-home-auth.html" class="back-btn" aria-label="Назад">
+        <img src="assets/icon-back.svg" alt="" width="24" height="24">
+      </a>
+
+      <div class="user-menu-identity">
+        <button type="button" class="user-menu-identity__name-row">
+          <span class="user-menu-identity__name">Максим Міллер</span>
+          <img src="assets/icon-chevron-down.svg" alt="" width="16" height="16">
+        </button>
+        <div class="user-menu-identity__handle-row">
+          <span class="user-menu-identity__handle">@vladpotuzhny</span>
+          <img src="assets/verified-badge.svg" alt="Верифіковано" width="16" height="16">
+        </div>
+      </div>
+
+      <a href="04-messages.html" class="mail-badge-btn" aria-label="Нові повідомлення">
+        <span class="mail-badge__wave" aria-hidden="true"></span>
+        <span class="mail-badge__wave mail-badge__wave--delay" aria-hidden="true"></span>
+        <img class="mail-badge__icon" src="assets/icon-mail-badge.svg" alt="" width="24" height="24">
+      </a>
+    </header>
+
+    <!-- Verify CTA -->
+    <div class="menu-verify-wrap">
+      <a href="#verify" class="btn-secondary">Верифікувати</a>
+    </div>
+
+    <!-- Profile Completion Card -->
+    <div class="profile-card-wrap profile-card-wrap--menu" id="menu-profile-card">
+      <div class="profile-card profile-card--dismissible">
+        <a href="#profile-setup" class="profile-card__link">
+          <div class="profile-card__content">
+            <p class="profile-card__title">Завершіть налаштування профілю</p>
+            <p class="profile-card__subtitle">Пройдіть верифікацію, щоб завершити налаштування</p>
+            <img class="profile-card__chevron" src="assets/chevron-right.svg" alt="" width="8" height="8">
+          </div>
+          <div class="profile-progress" aria-label="Профіль заповнено на 86%">
+            <svg class="profile-progress__svg" width="48" height="48" viewBox="0 0 48 48" aria-hidden="true">
+              <circle class="profile-progress__track" cx="24" cy="24" r="21" fill="none" stroke-width="4" stroke-dasharray="15.95 131.95" stroke-dashoffset="-110" stroke-linecap="round" />
+              <circle class="profile-progress__fill" cx="24" cy="24" r="21" fill="none" stroke-width="4" stroke-dasharray="104 131.95" stroke-dashoffset="0" stroke-linecap="round" />
+            </svg>
+            <span class="profile-progress__label">86%</span>
+          </div>
+        </a>
+        <button type="button" class="profile-card__close" aria-label="Закрити" data-dismiss-target="#menu-profile-card">
+          <img src="assets/icon-close-circle.svg" alt="" width="16" height="16">
+        </button>
+      </div>
+    </div>
+
+    <!-- Section: Профіль -->
+    <div class="menu-section-label">Профіль</div>
+    <nav class="menu-list" aria-label="Профіль">
+      <a href="#drive-points" class="menu-item">
+        <img class="menu-item__icon" src="assets/icon-a-logo.svg" alt="" width="24" height="24">
+        <span class="menu-item__label">Drive Points</span>
+        <span class="menu-item__value menu-item__value--green">1 240 DP</span>
+        <img class="menu-item__chevron" src="assets/icon-chevron-list.svg" alt="" width="16" height="16">
+      </a>
+      <a href="04-messages.html" class="menu-item">
+        <img class="menu-item__icon" src="assets/icon-message-line.svg" alt="" width="24" height="24">
+        <span class="menu-item__label">Повідомлення</span>
+        <span class="menu-dot-indicator" aria-label="Є нові повідомлення">
+          <span class="menu-dot-indicator__wave"></span>
+          <span class="menu-dot-indicator__wave menu-dot-indicator__wave--delay"></span>
+          <span class="menu-dot-indicator__core"></span>
+        </span>
+        <img class="menu-item__chevron" src="assets/icon-chevron-list.svg" alt="" width="16" height="16">
+      </a>
+      <a href="#my-profile" class="menu-item">
+        <img class="menu-item__icon" src="assets/icon-security-user.svg" alt="" width="24" height="24">
+        <span class="menu-item__label">Профіль</span>
+        <img class="menu-item__chevron" src="assets/icon-chevron-list.svg" alt="" width="16" height="16">
+      </a>
+    </nav>
+
+    <!-- Section: Контент та участь -->
+    <div class="menu-section-label">Контент та участь</div>
+    <nav class="menu-list" aria-label="Контент та участь">
+      <div class="menu-item menu-item--garage">
+        <a href="#my-garage" class="menu-item__row">
+          <img class="menu-item__icon" src="assets/icon-car.svg" alt="" width="24" height="24">
+          <span class="menu-item__label">Гараж</span>
+          <img class="menu-item__icon" src="assets/icon-tick-circle.svg" alt="" width="24" height="24">
+          <img class="menu-item__chevron" src="assets/icon-chevron-list.svg" alt="" width="16" height="16">
+        </a>
+        <div class="menu-garage-cars">
+          <a href="#garage-car-1" class="menu-garage-cars__item">
+            <img src="assets/garage-car-1.png" alt="Авто 1" width="40" height="40">
+          </a>
+          <a href="#garage-car-2" class="menu-garage-cars__item">
+            <img src="assets/garage-car-2.png" alt="Авто 2" width="40" height="40">
+          </a>
+          <a href="#garage-car-3" class="menu-garage-cars__item">
+            <img src="assets/garage-car-3.png" alt="Авто 3" width="40" height="40">
+          </a>
+          <a href="#garage-add" class="menu-garage-cars__add" aria-label="Додати авто">
+            <img src="assets/icon-garage-add.svg" alt="" width="24" height="24">
+          </a>
+        </div>
+      </div>
+      <a href="#subscriptions" class="menu-item">
+        <img class="menu-item__icon" src="assets/icon-notification-status.svg" alt="" width="24" height="24">
+        <span class="menu-item__label">Мої підписки</span>
+      </a>
+      <a href="#marketplace" class="menu-item">
+        <img class="menu-item__icon" src="assets/icon-wheel.svg" alt="" width="24" height="24">
+        <span class="menu-item__label">Мій торговий майданчик</span>
+        <img class="menu-item__chevron" src="assets/icon-chevron-list.svg" alt="" width="16" height="16">
+      </a>
+      <a href="#publications" class="menu-item">
+        <img class="menu-item__icon" src="assets/icon-news.svg" alt="" width="24" height="24">
+        <span class="menu-item__label">Мої публікації</span>
+        <img class="menu-item__chevron" src="assets/icon-chevron-list.svg" alt="" width="16" height="16">
+      </a>
+      <a href="#results" class="menu-item">
+        <img class="menu-item__icon" src="assets/icon-cup.svg" alt="" width="24" height="24">
+        <span class="menu-item__label">Мої результати</span>
+        <img class="menu-item__chevron" src="assets/icon-chevron-list.svg" alt="" width="16" height="16">
+      </a>
+      <a href="#my-events" class="menu-item">
+        <img class="menu-item__icon" src="assets/icon-calendar.svg" alt="" width="24" height="24">
+        <span class="menu-item__label">Мої події</span>
+        <img class="menu-item__chevron" src="assets/icon-chevron-list.svg" alt="" width="16" height="16">
+      </a>
+    </nav>
+
+    <!-- Section: Система -->
+    <div class="menu-section-label">Система</div>
+    <nav class="menu-list" aria-label="Система">
+      <a href="#settings" class="menu-item">
+        <img class="menu-item__icon" src="assets/icon-setting.svg" alt="" width="24" height="24">
+        <span class="menu-item__label">Налаштування</span>
+        <img class="menu-item__chevron" src="assets/icon-chevron-list.svg" alt="" width="16" height="16">
+      </a>
+      <a href="01-home-guest.html" class="menu-item">
+        <img class="menu-item__icon" src="assets/icon-logout.svg" alt="" width="24" height="24">
+        <span class="menu-item__label">Вийти</span>
+      </a>
+    </nav>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

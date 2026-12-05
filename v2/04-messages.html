@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>A-Drive — Повідомлення</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell app-shell--gradient app-shell--no-nav">
+    <!-- Status Bar -->
+    <div class="status-bar">
+      <div class="status-bar__time">9:41</div>
+      <div class="status-bar__island" aria-hidden="true"></div>
+      <div class="status-bar__connections">
+        <img class="status-bar__cellular" src="assets/status-cellular.svg" alt="Cellular" width="21" height="18">
+        <img class="status-bar__wifi" src="assets/status-wifi.svg" alt="Wi-Fi" width="24" height="18">
+        <img class="status-bar__battery" src="assets/status-battery.svg" alt="Battery" width="29" height="18">
+      </div>
+    </div>
+
+    <!-- App Bar -->
+    <header class="subpage-header">
+      <a href="01-home-auth.html" class="back-btn" aria-label="Назад">
+        <img src="assets/icon-back.svg" alt="" width="24" height="24">
+      </a>
+      <h1 class="subpage-header__title">Повідомлення</h1>
+    </header>
+
+    <!-- Search -->
+    <div class="search-wrap">
+      <label class="search-box">
+        <input type="search" class="search-box__input" placeholder="Пошук" aria-label="Пошук діалогів" data-dialog-search>
+        <img class="search-box__icon" src="assets/icon-search.svg" alt="" width="24" height="24">
+      </label>
+    </div>
+
+    <!-- Dialogs List -->
+    <div class="dialogs-list" data-dialogs-list>
+      <a href="#dialog-1" class="dialog-item">
+        <div class="dialog-item__avatar-box">
+          <img class="dialog-item__avatar" src="assets/msg-avatar-1.png" alt="Влад Потужність">
+        </div>
+        <div class="dialog-item__content">
+          <p class="dialog-item__name">Влад Потужність</p>
+          <p class="dialog-item__preview">Турбо-двигатель разрывает асфальт!</p>
+        </div>
+        <span class="dialog-item__time">10:15 AM</span>
+      </a>
+
+      <a href="#dialog-2" class="dialog-item">
+        <div class="dialog-item__avatar-box">
+          <img class="dialog-item__avatar dialog-item__avatar--bordered" src="assets/msg-avatar-2.png" alt="Adrenalin Drive Motorsport">
+        </div>
+        <div class="dialog-item__content">
+          <p class="dialog-item__name">Adrenalin Drive Motorsport</p>
+          <p class="dialog-item__preview">Скорость, адреналин, победа, гонка, трек.</p>
+        </div>
+        <span class="dialog-item__time">2:30 PM</span>
+      </a>
+
+      <a href="#dialog-3" class="dialog-item dialog-item--unread">
+        <div class="dialog-item__avatar-box">
+          <img class="dialog-item__avatar" src="assets/msg-avatar-3.png" alt="Сергій Вовк">
+        </div>
+        <div class="dialog-item__content">
+          <p class="dialog-item__name">Сергій Вовк</p>
+          <p class="dialog-item__preview">Мощь на старте, финиш в облаках.</p>
+        </div>
+        <span class="dialog-item__time">6:45 PM</span>
+        <span class="dialog-item__unread" aria-label="Непрочитане повідомлення">
+          <span class="menu-dot-indicator__wave"></span>
+          <span class="menu-dot-indicator__wave menu-dot-indicator__wave--delay"></span>
+          <span class="menu-dot-indicator__core"></span>
+        </span>
+      </a>
+
+      <a href="#dialog-4" class="dialog-item">
+        <div class="dialog-item__avatar-box">
+          <img class="dialog-item__avatar" src="assets/msg-avatar-4.png" alt="Анастасія Руденко">
+        </div>
+        <div class="dialog-item__content">
+          <p class="dialog-item__name">Анастасія Руденко</p>
+          <p class="dialog-item__preview">Дрифт, повороты, скорость, эмоции, драйв.</p>
+        </div>
+        <span class="dialog-item__time">8:00 AM</span>
+      </a>
+
+      <a href="#dialog-5" class="dialog-item">
+        <div class="dialog-item__avatar-box">
+          <img class="dialog-item__avatar" src="assets/msg-avatar-5.png" alt="Володимир Сидоренко">
+        </div>
+        <div class="dialog-item__content">
+          <p class="dialog-item__name">Володимир Сидоренко</p>
+          <p class="dialog-item__preview">Гонка начинается, зрители в восторге!</p>
+        </div>
+        <span class="dialog-item__time">1:20 PM</span>
+      </a>
+
+      <a href="#dialog-6" class="dialog-item">
+        <div class="dialog-item__avatar-box">
+          <img class="dialog-item__avatar" src="assets/msg-avatar-6.png" alt="Олена Коваленко">
+        </div>
+        <div class="dialog-item__content">
+          <p class="dialog-item__name">Олена Коваленко</p>
+          <p class="dialog-item__preview">Светофор загорелся, время для старта!</p>
+        </div>
+        <span class="dialog-item__time">4:55 PM</span>
+      </a>
+
+      <a href="#dialog-7" class="dialog-item">
+        <div class="dialog-item__avatar-box">
+          <img class="dialog-item__avatar" src="assets/msg-avatar-7.png" alt="Дмитро Лисенко">
+        </div>
+        <div class="dialog-item__content">
+          <p class="dialog-item__name">Дмитро Лисенко</p>
+          <p class="dialog-item__preview">Скорость, мощь, адреналин, трасса, победа.</p>
+        </div>
+        <span class="dialog-item__time">9:10 AM</span>
+      </a>
+
+      <a href="#dialog-8" class="dialog-item">
+        <div class="dialog-item__avatar-box">
+          <img class="dialog-item__avatar" src="assets/msg-avatar-8.png" alt="Юлія Шевченко">
+        </div>
+        <div class="dialog-item__content">
+          <p class="dialog-item__name">Юлія Шевченко</p>
+          <p class="dialog-item__preview">Гонщики на старте, сердца стучат!</p>
+        </div>
+        <span class="dialog-item__time">3:35 PM</span>
+      </a>
+
+      <a href="#dialog-9" class="dialog-item">
+        <div class="dialog-item__avatar-box">
+          <img class="dialog-item__avatar" src="assets/pilot-vlad.png" alt="Тарас Мартиненко">
+        </div>
+        <div class="dialog-item__content">
+          <p class="dialog-item__name">Тарас Мартиненко</p>
+          <p class="dialog-item__preview">Завораживающий звук моторов, зрители в ожидании.</p>
+        </div>
+        <span class="dialog-item__time">7:25 PM</span>
+      </a>
+
+      <a href="#dialog-10" class="dialog-item">
+        <div class="dialog-item__avatar-box">
+          <img class="dialog-item__avatar" src="assets/pilot-maksym.png" alt="Наталія Гончарук">
+        </div>
+        <div class="dialog-item__content">
+          <p class="dialog-item__name">Наталія Гончарук</p>
+          <p class="dialog-item__preview">Финишная прямая, все на пределе!</p>
+        </div>
+        <span class="dialog-item__time">11:50 AM</span>
+      </a>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

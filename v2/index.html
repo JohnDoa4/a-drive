@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A-Drive v2 — карта сайту</title>
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#060d13;--card:#253746;--muted:#758595;--pink:#e31c79}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(#060d13,#253746) fixed;color:#fff;font-family:Geologica,system-ui,sans-serif;min-height:100vh}
+main{max-width:720px;margin:0 auto;padding:48px 16px 64px}
+h1{font-size:28px;font-weight:500;margin:0 0 8px}
+p.lead{color:var(--muted);margin:0 0 32px;font-size:14px}
+h2{font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:32px 0 12px}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+a{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 16px;border-radius:16px;background:rgba(66,85,99,.16);border:1px solid rgba(66,85,99,.4);color:#fff;text-decoration:none;font-size:15px}
+a:hover,a:focus-visible{border-color:var(--pink);outline:none}
+a small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+a span.go{color:var(--pink);font-size:18px}
+footer{margin-top:40px;color:var(--muted);font-size:12px}
+</style>
+</head>
+<body>
+<main>
+<h1>A-Drive · версія 2</h1>
+<p class="lead">Карта сайту: усі готові сторінки. Відкривати краще на телефоні або у вузькому вікні (макет 375 px).</p>
+
+<h2>Головна</h2>
+<ul>
+<li><a href="01-home-guest.html"><div>Головна до авторизації<small>01-home-guest.html</small></div><span class="go">→</span></a></li>
+<li><a href="01-home-auth.html"><div>Головна після авторизації<small>01-home-auth.html</small></div><span class="go">→</span></a></li>
+</ul>
+
+<h2>Меню</h2>
+<ul>
+<li><a href="02-user-menu.html"><div>Меню користувача<small>02-user-menu.html</small></div><span class="go">→</span></a></li>
+<li><a href="03-menu-more.html"><div>Меню «Більше»<small>03-menu-more.html</small></div><span class="go">→</span></a></li>
+</ul>
+
+<h2>Розділи</h2>
+<ul>
+<li><a href="04-messages.html"><div>Повідомлення<small>04-messages.html</small></div><span class="go">→</span></a></li>
+<li><a href="06-feed.html"><div>Стрічка активності<small>06-feed.html</small></div><span class="go">→</span></a></li>
+<li><a href="05-new-post.html"><div>Що нового? (новий допис)<small>05-new-post.html</small></div><span class="go">→</span></a></li>
+</ul>
+
+<footer>Попередня версія сайту: <a style="display:inline;padding:0;border:0;background:none;color:var(--pink)" href="../">головна</a></footer>
+</main>
+</body>
+</html>

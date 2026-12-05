@@ -1,0 +1,10 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="icons">
+<mask id="stroke0_0_200" maskUnits="userSpaceOnUse" x="-0.000237942" y="3.70336" width="24" height="17" fill="black">
+<rect fill="white" x="-0.000237942" y="3.70336" width="24" height="17"/>
+<path d="M21.9998 19.2966H17.5289L16.6437 16.5351L8.37155 16.5351L6.47062 19.2966H1.99976L5.16164 14.8803L20.0039 13.5643L21.9998 19.2966Z"/>
+<path d="M19.939 13.3778L15.6534 13.3778L14.0409 8.31451L10.5459 13.3778L6.23747 13.3778L12.448 4.70336L16.9189 4.70336L19.939 13.3778Z"/>
+</mask>
+<path id="Union" d="M21.9998 19.2966H17.5289L16.6437 16.5351L8.37155 16.5351L6.47062 19.2966H1.99976L5.16164 14.8803L20.0039 13.5643L21.9998 19.2966ZM19.939 13.3778L15.6534 13.3778L14.0409 8.31451L10.5459 13.3778L6.23747 13.3778L12.448 4.70336L16.9189 4.70336L19.939 13.3778Z" stroke-width="2" stroke="#758595" mask="url(#stroke0_0_200)"/>
+</g>
+</svg>

@@ -1,0 +1,24 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="Component 1">
+<g id="Subtract" filter="url(#filter0_i_0_33)">
+<use xlink:href="#stroke0_0_33" fill="#758595"/>
+<use xlink:href="#stroke0_0_33" fill="url(#paint0_linear_0_33)" fill-opacity="0.2" style="mix-blend-mode:overlay"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_i_0_33" x="2" y="2" width="28" height="28" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dx="0.5" dy="0.5"/>
+<feComposite in2="hardAlpha" operator="arithmetic" k2="-1" k3="1"/>
+<feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.16 0"/>
+<feBlend mode="normal" in2="shape" result="effect1_innerShadow_0_33"/>
+</filter>
+<linearGradient id="paint0_linear_0_33" x1="16" y1="2" x2="16" y2="30" gradientUnits="userSpaceOnUse">
+<stop stop-color="white" stop-opacity="0"/>
+<stop offset="1"/>
+</linearGradient>
+<path id="stroke0_0_33" d="M20.2002 2C27.2003 2.00002 30 4.79974 30 11.7998V20.2002C30 27.2003 27.2003 30 20.2002 30H11.7998C4.79974 30 2.00002 27.2003 2 20.2002V11.7998C2.00003 4.79975 4.79975 2.00003 11.7998 2H20.2002ZM16.1396 11.5068C13.8297 10.177 11.9395 11.2548 11.9395 13.9287V18.0732C11.9396 20.7329 13.8298 21.8248 16.1396 20.4951L19.7236 18.4229C22.0337 17.0928 22.0337 14.9091 19.7236 13.5791L16.1396 11.5068Z"/>
+</defs>
+</svg>
